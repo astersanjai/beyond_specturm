@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-g$gg(7zgk%t96qkw%qcx$!b7kn-#nd3@h4b85i0ewht9al)a7%'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+DEBUG = False
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -165,3 +165,6 @@ if os.environ.get("DATABASE_URL"):
             conn_max_age=600
         )
     }
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.onrender.com',
+]    
