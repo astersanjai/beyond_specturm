@@ -11,3 +11,5 @@ class TeamListView(ListView):
         context['core_committee'] = TeamMember.objects.filter(is_core=True)
         context['honorable_members'] = TeamMember.objects.filter(is_core=False)
         return context
+    def get_queryset(self):
+        return TeamMember.objects.all().order_by('name')
