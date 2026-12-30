@@ -7,10 +7,10 @@
                 </div>
                 <p class="text-muted-custom mb-4">Official Astronomy & Astrophysics Club. Dedicated to exploring the wonders of the cosmos and pushing the limits of the visible spectrum.</p>
                 <div class="social-links d-flex gap-3">
-                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="{{ social_links.instagram }}" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="{{ social_links.linkedin }}" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="{{ social_links.youtube }}" class="social-icon" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                    <a href="{{ social_links.whatsapp }}" class="social-icon" aria-label="WhatsApp Community" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
             <div class="col-lg-2 col-md-6 col-6">
@@ -27,6 +27,7 @@
                     <li><a href="/gallery/" class="footer-link">Gallery</a></li>
                     <li><a href="/events/" class="footer-link">Events</a></li>
                     <li><a href="/contact/" class="footer-link">Contact Us</a></li>
+                    <li><a href="{{ social_links.whatsapp }}" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp Community</a></li>
                 </ul>
             </div>
             <div class="col-lg-4 col-md-6">

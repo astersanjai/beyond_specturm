@@ -33,32 +33,22 @@
                             </div>
                         </div>
 
-                        {% if contact_info %}
-                        {% if contact_info.whatsapp_url %}
                         <div class="d-flex align-items-start">
                             <span class="fs-3 text-gold me-3"><i class="fab fa-whatsapp"></i></span>
                             <div>
-                                <h4 class="text-white h6 mb-1">WhatsApp Network</h4>
-                                <a href="{{ contact_info.whatsapp_url }}" target="_blank" class="text-muted-custom">Join Community Group</a>
+                                <h4 class="text-white h6 mb-1">WhatsApp Community</h4>
+                                <a href="{{ social_links.whatsapp }}" target="_blank" rel="noopener noreferrer" class="text-muted-custom">Join WhatsApp Community</a>
                             </div>
                         </div>
-                        {% endif %}
-                        {% endif %}
 
                         <div class="d-flex align-items-start">
                             <span class="fs-3 text-gold me-3"><i class="fas fa-satellite-dish"></i></span>
                             <div>
                                 <h4 class="text-white h6 mb-1">Social Feeds</h4>
                                 <div class="d-flex gap-3 fs-4 mt-2">
-                                    {% if contact_info.instagram_url %}
-                                    <a href="{{ contact_info.instagram_url }}" target="_blank"><i class="fab fa-instagram text-danger"></i></a>
-                                    {% endif %}
-                                    {% if contact_info.linkedin_url %}
-                                    <a href="{{ contact_info.linkedin_url }}" target="_blank"><i class="fab fa-linkedin"></i></a>
-                                    {% endif %}
-                                    {% if contact_info.youtube_url %}
-                                    <a href="{{ contact_info.youtube_url }}" target="_blank"><i class="fab fa-youtube text-danger"></i></a>
-                                    {% endif %}
+                                    <a href="{{ social_links.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram text-danger"></i></a>
+                                    <a href="{{ social_links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                    <a href="{{ social_links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube text-danger"></i></a>
                                 </div>
                             </div>
                         </div>

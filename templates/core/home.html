@@ -428,12 +428,8 @@
         <h2 class="h1 text-white mb-3">Ready to look beyond?</h2>
         <p class="text-muted-custom mx-auto mb-4" style="max-width: 600px;">Connect with our WhatsApp astronomical
             community to get real-time clear skies imaging warnings and meeting notifications.</p>
-        {% if global_contact.whatsapp_url %}
-        <a href="{{ global_contact.whatsapp_url }}" target="_blank" class="btn btn-gold btn-lg"><i
+        <a href="{{ social_links.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg"><i
                 class="fab fa-whatsapp me-2"></i>Join WhatsApp Community</a>
-        {% else %}
-        <a href="/contact/" class="btn btn-gold btn-lg">Get In Touch</a>
-        {% endif %}
     </div>
 </section>
 {% endblock %}
