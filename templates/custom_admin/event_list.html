@@ -13,7 +13,7 @@
 
     <!-- Events List Table -->
     <div class="admin-table mt-4">
-        <table class="table table-dark table-hover mb-0">
+        <table class="table table-hover mb-0">
             <thead>
                 <tr>
                     <th>Title</th>
@@ -37,7 +37,7 @@
                     </td>
                     <td>{{ event.venue }}</td>
                     <td>
-                        <span class="badge bg-surface border border-color">{{ event.get_mode_display }}</span>
+                        <span class="badge {% if event.mode == 'ONLINE' %}admin-mode-online{% else %}admin-table-badge{% endif %}">{{ event.get_mode_display }}</span>
                     </td>
                     <td>{% if event.price > 0 %}${{ event.price }}{% else %}Free{% endif %}</td>
                     <td>

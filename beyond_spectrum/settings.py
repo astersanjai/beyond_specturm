@@ -4,6 +4,7 @@ from pathlib import Path
 import dj_database_url
 
 from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
 
 
 # ==========================================
@@ -17,14 +18,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY SETTINGS
 # ==========================================
 
-SECRET_KEY = os.environ.get("SECRET_KEY")
+DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY and DEBUG:
+    SECRET_KEY = get_random_secret_key()
 if not SECRET_KEY:
     raise ImproperlyConfigured(
-        "SECRET_KEY environment variable is missing."
+        "SECRET_KEY environment variable is missing. Set it for production, "
+        "or set DEBUG=True for local development."
     )
-
-DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
     "localhost",

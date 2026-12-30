@@ -20,13 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Fade Up Reveal for Cosmic Cards
         const cards = gsap.utils.toArray('.cosmic-card');
         cards.forEach((card) => {
-            if (card.closest('#logo-story-section')) return;
-
             gsap.from(card, {
                 scrollTrigger: {
                     trigger: card,
                     start: 'top 85%',
-                    toggleActions: 'play none none reverse'
+                    toggleActions: 'play none none none'
                 },
                 y: 50,
                 opacity: 0,
@@ -42,9 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrollTrigger: {
                     trigger: vmCard,
                     start: 'top 85%',
-                    toggleActions: 'play none none reverse'
+                    toggleActions: 'play none none none'
                 },
-                x: -60,
+                y: 30,
                 opacity: 0,
                 duration: 1,
                 ease: 'power3.out'
@@ -57,9 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrollTrigger: {
                     trigger: img,
                     start: 'top 85%',
-                    toggleActions: 'play none none reverse'
+                    toggleActions: 'play none none none'
                 },
-                x: 60,
+                y: 30,
                 opacity: 0,
                 duration: 1.2,
                 ease: 'power3.out'
@@ -69,13 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Custom Title Stagger / Blur-in
         const sectionHeaders = gsap.utils.toArray('section h2.h1');
         sectionHeaders.forEach((header) => {
-            if (header.closest('#logo-story-section')) return;
-            
             gsap.from(header, {
                 scrollTrigger: {
                     trigger: header,
                     start: 'top 90%',
-                    toggleActions: 'play none none reverse'
+                    toggleActions: 'play none none none'
                 },
                 filter: 'blur(10px)',
                 opacity: 0,
