@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}The Logo Story | Beyond Spectrum{% endblock %}
+
+{% block content %}
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="text-uppercase text-muted tracking-wider" style="letter-spacing: 0.15em;">Identity & Brand</span>
+            <h1 class="text-white mt-2">The Story Behind the Logo</h1>
+            <p>Our logo is more than a simple visual identifier. It is a mathematical and philosophical summary of our club’s worldview.</p>
+        </div>
+    </header>
+
+    <!-- Logo Breakdown Sections -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Part 1: The Telescope -->
+            <div class="row align-items-center gy-4 py-4">
+                <div class="col-lg-5 order-lg-2">
+                    <div class="cosmic-card text-center py-5 border-gold">
+                        <span class="fs-1 text-gold" style="font-size: 5rem !important;"><i class="fas fa-binoculars"></i></span>
+                        <h3 class="h4 mt-3 text-white">The Lens of Curiosity</h3>
+                    </div>
+                </div>
+                <div class="col-lg-7 order-lg-1">
+                    <span class="text-gold tracking-widest text-uppercase fs-7">01 / The Instrument</span>
+                    <h2 class="text-white mt-1 h2">The Telescope</h2>
+                    <p class="text-muted-custom mt-3">The central icon represents a stylized telescope pointing up at a precise angle of 45 degrees. It embodies the human drive to investigate, align optics, and peer through the thick atmosphere to resolve details of objects light-years away.</p>
+                    <p class="text-muted-custom">Without active, focused observation, our theories of the universe remain ungrounded. The telescope represents the practical side of our club: astrophotography sessions, field trips, and telescope workshops.</p>
+                </div>
+            </div>
+
+            <hr class="cosmic-divider my-5">
+
+            <!-- Part 2: The Visible Spectrum -->
+            <div class="row align-items-center gy-4 py-4">
+                <div class="col-lg-5">
+                    <div class="cosmic-card p-4 text-center" style="background: linear-gradient(135deg, rgba(239,71,111,0.1), rgba(17,138,178,0.1)); border-color: var(--accent-purple);">
+                        <div class="w-100 rounded-pill mb-3" style="height: 12px; background: var(--spectrum-gradient);"></div>
+                        <h3 class="h4 text-white">The Refracted Light</h3>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <span class="text-gold tracking-widest text-uppercase fs-7">02 / The Colors</span>
+                    <h2 class="text-white mt-1 h2">The Refracted Spectrum</h2>
+                    <p class="text-muted-custom mt-3">A core aspect of the brand mark is the ring representing the visible spectrum. When raw white starlight enters our atmosphere or optical instruments, it can be split into its component colors (Red through Violet) through prism refraction.</p>
+                    <p class="text-muted-custom">We call our club <strong>Beyond Spectrum</strong> because while the human eye is locked into this narrow band of frequencies, scientific instruments (infrared telescopes like JWST, radio arrays, X-ray detectors) let us see "beyond." The spectrum ring is a threshold: it reminds us that what is visible is only a fraction of what is real.</p>
+                </div>
+            </div>
+
+            <hr class="cosmic-divider my-5">
+
+            <!-- Part 3: The Pleiades (Six Stars) -->
+            <div class="row align-items-center gy-4 py-4">
+                <div class="col-lg-5 order-lg-2">
+                    <div class="cosmic-card text-center py-5">
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <span class="text-warning"><i class="fas fa-star"></i></span>
+                            <span class="text-warning"><i class="fas fa-star fs-4"></i></span>
+                            <span class="text-warning"><i class="fas fa-star"></i></span>
+                            <span class="text-warning"><i class="fas fa-star fs-3"></i></span>
+                            <span class="text-warning"><i class="fas fa-star fs-5"></i></span>
+                            <span class="text-warning"><i class="fas fa-star"></i></span>
+                        </div>
+                        <h3 class="h4 text-white">The Pleiades Alignment</h3>
+                    </div>
+                </div>
+                <div class="col-lg-7 order-lg-1">
+                    <span class="text-gold tracking-widest text-uppercase fs-7">03 / The Target</span>
+                    <h2 class="text-white mt-1 h2">Six Stars (Pleiades Cluster)</h2>
+                    <p class="text-muted-custom mt-3">Suspended in front of the telescope optics are six stars arranged in a subtle question-mark alignment. They represent the Pleiades (Seven Sisters) open star cluster located in the constellation Taurus.</p>
+                    <p class="text-muted-custom">Because the Pleiades is one of the closest and most visually striking star clusters to Earth, it has been recorded by humans for thousands of years. We choose six stars to form a question mark as a symbol of inquiry: in astrophysics, every answer we discover reveals six new questions.</p>
+                </div>
+            </div>
+
+            <hr class="cosmic-divider my-5">
+
+            <!-- Final Conclusion -->
+            <div class="text-center max-width-800 mx-auto py-4">
+                <h3 class="h2 text-white">A Symbol of Our Quest</h3>
+                <p class="text-muted-custom fs-5 mt-3">Together, these components create the brand signature. They serve as a constant reminder of the club’s values: focused observation, look past immediate appearances, and ask hard questions about the mechanics of our universe.</p>
+                <a href="/" class="btn btn-gold mt-4">View The Cinematic Experience</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

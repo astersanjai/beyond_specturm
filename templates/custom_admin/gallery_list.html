@@ -1,0 +1,72 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block admin_content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-white h2 mb-1">Gallery Library</h1>
+            <p class="text-muted mb-0">Manage astronomical pictures and club operational image libraries.</p>
+        </div>
+        <a href="{% url 'custom_admin:gallery_create' %}" class="btn btn-gold btn-sm">
+            <i class="fas fa-plus me-1"></i>Upload Image
+        </a>
+    </div>
+
+    <!-- Gallery List Grid Table -->
+    <div class="admin-table mt-4">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Thumbnail</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Upload Date</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>
+                        {% if item.image %}
+                        <img src="{{ item.image.url }}" class="rounded border border-muted" style="width: 60px; height: 45px; object-fit: cover;" alt="{{ item.title }}">
+                        {% else %}
+                        <div class="rounded bg-surface-elevated d-flex align-items-center justify-content-center text-muted border border-color" style="width: 60px; height: 45px;">
+                            <i class="far fa-image"></i>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <strong class="text-white">{{ item.title }}</strong>
+                        {% if item.description %}
+                        <span class="text-muted d-block fs-8">{{ item.description|truncatewords:10 }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge bg-surface border border-color">{{ item.get_category_display }}</span>
+                    </td>
+                    <td>{{ item.created_at }}</td>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{% url 'custom_admin:gallery_update' item.pk %}" class="btn btn-outline-white btn-sm" title="Edit"><i class="fas fa-edit"></i></a>
+                            <a href="{% url 'custom_admin:gallery_delete' item.pk %}" class="btn btn-gold btn-sm" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">
+                        <i class="far fa-images fa-3x mb-3 text-muted"></i>
+                        <p class="mb-0">No library images found in records.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('menu-gallery').classList.add('active');
+</script>
+{% endblock %}

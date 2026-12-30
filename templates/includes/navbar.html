@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-light sticky-top cosmic-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="/static/image/cropped_circle_image.png" alt="Beyond Spectrum Logo" class="me-2" style="width: 28px; height: 28px; object-fit: contain;">
+            <span class="logo-text">BEYOND <span class="accent-text">SPECTRUM</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        About Us
+                    </a>
+                    <ul class="dropdown-menu cosmic-dropdown-menu" aria-labelledby="aboutDropdown">
+                        <li><a class="dropdown-item" href="/team/">Our Team</a></li>
+                        <li><a class="dropdown-item" href="/about-logo/">The Logo Story</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/gallery/">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/events/">Events</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact/">Contact</a>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item ms-lg-3">
+                    <a class="btn btn-dark-primary btn-sm" href="/admin-dashboard/">Dashboard</a>
+                </li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-link nav-link text-danger" href="/logout/">Logout</a>
+                </li>
+                {% else %}
+                <li class="nav-item ms-lg-3">
+                    <a class="btn btn-dark-primary btn-sm" href="/admin-dashboard/login/">Portal</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

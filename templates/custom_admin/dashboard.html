@@ -1,0 +1,117 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block admin_content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-white h2 mb-1">Telemetry Dashboard</h1>
+            <p class="text-muted mb-0">System metrics and recent outreach transmissions.</p>
+        </div>
+        <div class="text-muted fs-7">
+            <span class="badge bg-surface border border-color py-2 px-3 text-gold">
+                <i class="fas fa-satellite-dish me-2 text-warning animate-pulse"></i>Receiver Connected
+            </span>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-card">
+                <div>
+                    <span class="text-muted d-block fs-7 mb-1">Scheduled Events</span>
+                    <h3 class="text-white mb-0 h3">{{ total_events }}</h3>
+                </div>
+                <span class="fs-2 text-gold"><i class="far fa-calendar-alt"></i></span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-card">
+                <div>
+                    <span class="text-muted d-block fs-7 mb-1">Active Committee</span>
+                    <h3 class="text-white mb-0 h3">{{ total_team }}</h3>
+                </div>
+                <span class="fs-2 text-info"><i class="fas fa-users"></i></span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-card">
+                <div>
+                    <span class="text-muted d-block fs-7 mb-1">Gallery Library</span>
+                    <h3 class="text-white mb-0 h3">{{ total_gallery }}</h3>
+                </div>
+                <span class="fs-2 text-primary"><i class="far fa-image"></i></span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-card">
+                <div>
+                    <span class="text-muted d-block fs-7 mb-1">Inbound Messages</span>
+                    <h3 class="text-white mb-0 h3">
+                        {{ total_messages }} 
+                        {% if unread_messages_count > 0 %}
+                        <span class="badge bg-danger fs-8 ms-1">{{ unread_messages_count }} unread</span>
+                        {% endif %}
+                    </h3>
+                </div>
+                <span class="fs-2 text-danger"><i class="far fa-envelope"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Split Grid -->
+    <div class="row g-4">
+        <!-- Message Box preview -->
+        <div class="col-lg-7">
+            <div class="cosmic-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-white h5 mb-0"><i class="far fa-envelope me-2 text-danger"></i>Recent Transmissions</h3>
+                    <a href="{% url 'custom_admin:message_list' %}" class="btn btn-outline-white btn-sm">Open Inbox</a>
+                </div>
+
+                {% for msg in recent_messages %}
+                <div class="p-3 rounded mb-3 bg-surface-elevated border-start border-3 {% if not msg.is_read %}border-danger{% else %}border-muted{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong class="text-white">{{ msg.name }}</strong>
+                        <span class="text-muted fs-8">{{ msg.submitted_at|timesince }} ago</span>
+                    </div>
+                    <span class="text-gold d-block fs-7 mb-2">{{ msg.subject }}</span>
+                    <p class="text-muted-custom fs-7 mb-0 text-truncate-2">{{ msg.message }}</p>
+                </div>
+                {% empty %}
+                <div class="text-center py-5 text-muted">
+                    <i class="far fa-envelope-open fa-3x mb-3 text-muted"></i>
+                    <p class="mb-0">Transmissions console clear. No messages received.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Shortcuts -->
+        <div class="col-lg-5">
+            <div class="cosmic-card h-100">
+                <h3 class="text-white h5 mb-4"><i class="fas fa-compass me-2 text-gold"></i>Shortcut Teleports</h3>
+                
+                <div class="d-flex flex-column gap-3">
+                    <a href="{% url 'custom_admin:event_create' %}" class="btn btn-outline-gold text-start py-3 px-4">
+                        <i class="fas fa-plus-circle me-3"></i>Schedule New Event
+                    </a>
+                    <a href="{% url 'custom_admin:team_create' %}" class="btn btn-outline-gold text-start py-3 px-4">
+                        <i class="fas fa-user-plus me-3"></i>Add Team Member
+                    </a>
+                    <a href="{% url 'custom_admin:gallery_create' %}" class="btn btn-outline-gold text-start py-3 px-4">
+                        <i class="fas fa-cloud-upload-alt me-3"></i>Upload Gallery Image
+                    </a>
+                    <a href="{% url 'custom_admin:contact_info_update' %}" class="btn btn-outline-white text-start py-3 px-4">
+                        <i class="fas fa-cog me-3"></i>Update Social Links & Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('menu-dash').classList.add('active');
+</script>
+{% endblock %}

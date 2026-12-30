@@ -1,0 +1,51 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block admin_content %}
+    <div class="mb-4">
+        <h1 class="text-white h2">Contact Settings</h1>
+        <p class="text-muted">Configure public contact links, community networks, and social media links.</p>
+    </div>
+
+    <div class="cosmic-card p-4 max-width-800">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label text-muted fs-7">Primary Contact Email</label>
+                    {{ form.email }}
+                    <span class="fs-8 text-muted d-block mt-1">Displays on public Contact page.</span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-muted fs-7">WhatsApp Community URL Link</label>
+                    {{ form.whatsapp_url }}
+                    <span class="fs-8 text-muted d-block mt-1">Used by CTA buttons on homepage.</span>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">LinkedIn URL</label>
+                    {{ form.linkedin_url }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">Instagram URL</label>
+                    {{ form.instagram_url }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">YouTube URL</label>
+                    {{ form.youtube_url }}
+                </div>
+
+                <div class="col-12 mt-5">
+                    <button type="submit" class="btn btn-gold w-100 py-3">
+                        <i class="fas fa-save me-2"></i>Save Contact Settings
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('menu-info').classList.add('active');
+</script>
+{% endblock %}

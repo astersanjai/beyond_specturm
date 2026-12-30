@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Beyond Spectrum{% endblock %}
+
+{% block content %}
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="text-uppercase text-muted tracking-wider" style="letter-spacing: 0.15em;">Outreach</span>
+            <h1 class="text-white mt-2">Connect With Us</h1>
+            <p>Have questions about stargazing equipment, collaborations, upcoming events, or joining our astronomy community?</p>
+        </div>
+    </header>
+
+    <!-- Contact Info & Form -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Info Section -->
+                <div class="col-lg-5">
+                    <h2 class="text-white h3 mb-4">Official Channels</h2>
+                    <p class="text-muted-custom mb-5">Reach out to us directly or follow our social accounts to stay up to date with clear sky alerts and observation events.</p>
+
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex align-items-start">
+                            <span class="fs-3 text-gold me-3"><i class="far fa-envelope"></i></span>
+                            <div>
+                                <h4 class="text-white h6 mb-1">Email Address</h4>
+                                <a href="mailto:{% if contact_info %}{{ contact_info.email }}{% else %}info@beyondspectrum.org{% endif %}" class="text-muted-custom">
+                                    {% if contact_info %}{{ contact_info.email }}{% else %}info@beyondspectrum.org{% endif %}
+                                </a>
+                            </div>
+                        </div>
+
+                        {% if contact_info %}
+                        {% if contact_info.whatsapp_url %}
+                        <div class="d-flex align-items-start">
+                            <span class="fs-3 text-gold me-3"><i class="fab fa-whatsapp"></i></span>
+                            <div>
+                                <h4 class="text-white h6 mb-1">WhatsApp Network</h4>
+                                <a href="{{ contact_info.whatsapp_url }}" target="_blank" class="text-muted-custom">Join Community Group</a>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+
+                        <div class="d-flex align-items-start">
+                            <span class="fs-3 text-gold me-3"><i class="fas fa-satellite-dish"></i></span>
+                            <div>
+                                <h4 class="text-white h6 mb-1">Social Feeds</h4>
+                                <div class="d-flex gap-3 fs-4 mt-2">
+                                    {% if contact_info.instagram_url %}
+                                    <a href="{{ contact_info.instagram_url }}" target="_blank"><i class="fab fa-instagram text-danger"></i></a>
+                                    {% endif %}
+                                    {% if contact_info.linkedin_url %}
+                                    <a href="{{ contact_info.linkedin_url }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+                                    {% endif %}
+                                    {% if contact_info.youtube_url %}
+                                    <a href="{{ contact_info.youtube_url }}" target="_blank"><i class="fab fa-youtube text-danger"></i></a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Section -->
+                <div class="col-lg-7">
+                    <div class="cosmic-card contact-form-panel" style="background-color: rgba(6, 6, 9, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.12); padding: 3rem;">
+                        <h2 class="text-white h3 mb-4">Transmit a Message</h2>
+                        
+                        <!-- Alert Box (Hidden by default) -->
+                        <div class="alert alert-cosmic d-none mb-4" id="form-alert" role="alert"></div>
+ 
+                        <form id="contact-form" method="POST" action="{% url 'contact:contact_page' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-white fw-500 fs-7">Your Name</label>
+                                    {{ form.name }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-white fw-500 fs-7">Your Email</label>
+                                    {{ form.email }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-white fw-500 fs-7">Subject</label>
+                                    {{ form.subject }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-white fw-500 fs-7">Message</label>
+                                    {{ form.message }}
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-gold w-100 py-3" id="btn-submit">
+                                        <span class="normal-state"><i class="fas fa-paper-plane me-2"></i>Transmit Message</span>
+                                        <span class="loading-state d-none"><i class="fas fa-circle-notch fa-spin me-2"></i>Transmitting...</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('contact-form');
+        const alertBox = document.getElementById('form-alert');
+        const btnSubmit = document.getElementById('btn-submit');
+        const normalState = btnSubmit.querySelector('.normal-state');
+        const loadingState = btnSubmit.querySelector('.loading-state');
+
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Show loading
+                btnSubmit.disabled = true;
+                normalState.classList.add('d-none');
+                loadingState.classList.remove('d-none');
+                alertBox.classList.add('d-none');
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        alertBox.className = 'alert alert-success alert-cosmic';
+                        alertBox.textContent = data.message;
+                        alertBox.classList.remove('d-none');
+                        form.reset();
+                    } else {
+                        // Display error
+                        let errMsg = 'Validation failed: ';
+                        if (data.errors) {
+                            const errs = [];
+                            for (const key in data.errors) {
+                                errs.push(`${key}: ${data.errors[key][0].message}`);
+                            }
+                            errMsg += errs.join(', ');
+                        } else {
+                            errMsg = 'Failed to send message. Please align transmitter and try again.';
+                        }
+                        alertBox.className = 'alert alert-danger alert-cosmic';
+                        alertBox.textContent = errMsg;
+                        alertBox.classList.remove('d-none');
+                    }
+                } catch (err) {
+                    alertBox.className = 'alert alert-danger alert-cosmic';
+                    alertBox.textContent = 'Transmitter network offline. Check internet connection and try again.';
+                    alertBox.classList.remove('d-none');
+                } finally {
+                    btnSubmit.disabled = false;
+                    normalState.classList.remove('d-none');
+                    loadingState.classList.add('d-none');
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

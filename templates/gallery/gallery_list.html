@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery | Beyond Spectrum{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Gallery Page Grid Styling */
+    .gallery-filter-btn {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        padding: 0.5rem 1.5rem;
+        border-radius: 30px;
+        transition: var(--transition-smooth);
+    }
+    .gallery-filter-btn.active, .gallery-filter-btn:hover {
+        background: #cca43b;
+        color: #ffffff;
+        border-color: #cca43b;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        grid-gap: 1.5rem;
+    }
+    .gallery-item-card {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        background-color: #111116;
+        aspect-ratio: 4/3;
+        cursor: pointer;
+    }
+    .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(0deg, rgba(6, 6, 9, 0.9) 0%, rgba(6, 6, 9, 0.1) 100%);
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1.5rem;
+        transition: opacity 0.4s ease;
+        z-index: 2;
+    }
+    .gallery-item-card:hover .gallery-img {
+        transform: scale(1.1);
+    }
+    .gallery-item-card:hover .gallery-overlay {
+        opacity: 1;
+    }
+    .gallery-overlay p.text-muted-custom {
+        color: #b0b0bc !important;
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="text-uppercase text-muted tracking-wider" style="letter-spacing: 0.15em;">Visual Records</span>
+            <h1 class="text-white mt-2">Cosmic Gallery</h1>
+            <p>Astrophotography captured by club members and visual archives of our stargazing field operations.</p>
+        </div>
+    </header>
+
+    <!-- Filters and Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-center gap-3 mb-5 flex-wrap">
+                <button class="gallery-filter-btn active" id="btn-all">All Collections</button>
+                <button class="gallery-filter-btn" id="btn-astro">Astrophotography</button>
+                <button class="gallery-filter-btn" id="btn-club">Club Operations</button>
+            </div>
+
+            <div class="gallery-grid" id="gallery-container">
+                {% for item in gallery_items %}
+                <div class="gallery-item-card" data-category="{{ item.category }}">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" class="gallery-img" alt="{{ item.title }}" loading="lazy">
+                    {% else %}
+                    <img src="/static/image/mission.jpeg" class="gallery-img" alt="{{ item.title }}" loading="lazy">
+                    {% endif %}
+                    <div class="gallery-overlay">
+                        <span class="badge bg-gold text-dark align-self-start mb-2">{{ item.get_category_display }}</span>
+                        <h3 class="text-white h5 mb-1">{{ item.title }}</h3>
+                        {% if item.description %}
+                        <p class="text-muted-custom fs-7 mb-0">{{ item.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted-custom fs-5">No cosmic images added to the database yet. Stargazing session raw files are processing...</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- Lightbox overlay structure -->
+    <div class="lightbox-overlay" id="gallery-lightbox">
+        <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+        <div class="text-center">
+            <img src="" id="lightbox-img" alt="Lightbox Image" class="img-fluid">
+            <h4 class="text-white mt-3" id="lightbox-title"></h4>
+            <p class="text-muted-custom" id="lightbox-desc" style="color: #b0b0bc !important;"></p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btnAll = document.getElementById('btn-all');
+        const btnAstro = document.getElementById('btn-astro');
+        const btnClub = document.getElementById('btn-club');
+        const items = document.querySelectorAll('.gallery-item-card');
+
+        const filterItems = (category) => {
+            items.forEach(item => {
+                const itemCat = item.getAttribute('data-category');
+                if (category === 'ALL' || itemCat === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        };
+
+        const setActiveBtn = (activeBtn) => {
+            [btnAll, btnAstro, btnClub].forEach(btn => {
+                if (btn) btn.classList.remove('active');
+            });
+            activeBtn.classList.add('active');
+        };
+
+        if (btnAll) {
+            btnAll.addEventListener('click', () => {
+                filterItems('ALL');
+                setActiveBtn(btnAll);
+            });
+        }
+        if (btnAstro) {
+            btnAstro.addEventListener('click', () => {
+                filterItems('ASTROPHOTOGRAPHY');
+                setActiveBtn(btnAstro);
+            });
+        }
+        if (btnClub) {
+            btnClub.addEventListener('click', () => {
+                filterItems('CLUB_IMAGES');
+                setActiveBtn(btnClub);
+            });
+        }
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('gallery-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const closeBtn = document.getElementById('lightbox-close-btn');
+
+        items.forEach(card => {
+            card.addEventListener('click', () => {
+                const img = card.querySelector('.gallery-img');
+                const title = card.querySelector('h3').textContent;
+                const descEl = card.querySelector('p');
+                const desc = descEl ? descEl.textContent : '';
+
+                lightboxImg.src = img.src;
+                lightboxTitle.textContent = title;
+                lightboxDesc.textContent = desc;
+                lightbox.classList.add('active');
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+        };
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeLightbox);
+        }
+        if (lightbox) {
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || e.target === closeBtn) {
+                    closeLightbox();
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

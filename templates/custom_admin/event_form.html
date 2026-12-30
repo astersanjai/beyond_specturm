@@ -1,0 +1,78 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block admin_content %}
+    <div class="mb-4">
+        <a href="{% url 'custom_admin:event_list' %}" class="btn btn-outline-white btn-sm mb-3">
+            <i class="fas fa-arrow-left me-2"></i>Back to Events List
+        </a>
+        <h1 class="text-white h2">{% if form.instance.pk %}Edit{% else %}Create{% endif %} Event</h1>
+        <p class="text-muted">Define the scheduling coordinates and metadata details.</p>
+    </div>
+
+    <div class="cosmic-card p-4 max-width-800">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <label class="form-label text-muted fs-7">Event Title</label>
+                    {{ form.title }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">Access Mode</label>
+                    {{ form.mode }}
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label text-muted fs-7">Description</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-muted fs-7">Event Poster (Image)</label>
+                    {{ form.poster }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-muted fs-7">Venue</label>
+                    {{ form.venue }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">Event Date</label>
+                    {{ form.event_date }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">Event Time</label>
+                    {{ form.event_time }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted fs-7">Entry Fee ($)</label>
+                    {{ form.price }}
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label text-muted fs-7">Registration URL Link</label>
+                    {{ form.registration_link }}
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check">
+                        {{ form.is_upcoming }}
+                        <label class="form-check-label text-muted fs-7 ms-2">Is Upcoming Event? (True for active registration, False to archive as Past)</label>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-5">
+                    <button type="submit" class="btn btn-gold w-100 py-3">
+                        <i class="fas fa-save me-2"></i>Commit Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('menu-events').classList.add('active');
+</script>
+{% endblock %}

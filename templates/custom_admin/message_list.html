@@ -1,0 +1,76 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block admin_content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-white h2 mb-1">Messages Inbox</h1>
+            <p class="text-muted mb-0">Review public questions and registration inquiries received from the site contact forms.</p>
+        </div>
+    </div>
+
+    <!-- Messages List Grid Table -->
+    <div class="admin-table mt-4">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Sender Info</th>
+                    <th>Subject</th>
+                    <th>Message Details</th>
+                    <th>Date Received</th>
+                    <th>Read Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in messages %}
+                <tr class="{% if not message.is_read %}table-active{% endif %}">
+                    <td>
+                        <strong class="text-white d-block">{{ message.name }}</strong>
+                        <a href="mailto:{{ message.email }}" class="text-muted fs-8">{{ message.email }}</a>
+                    </td>
+                    <td>
+                        <span class="text-gold">{{ message.subject }}</span>
+                    </td>
+                    <td>
+                        <p class="mb-0 text-muted-custom fs-7" style="max-width: 350px; white-space: pre-line;">{{ message.message }}</p>
+                    </td>
+                    <td>
+                        <span class="fs-8 text-muted">{{ message.submitted_at }}</span>
+                    </td>
+                    <td>
+                        {% if message.is_read %}
+                        <span class="badge bg-secondary">Read</span>
+                        {% else %}
+                        <span class="badge bg-danger animate-pulse">Unread</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-2">
+                            {% if not message.is_read %}
+                            <form method="POST" action="{% url 'custom_admin:message_read' message.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-white btn-sm" title="Mark as Read"><i class="fas fa-check-double"></i></button>
+                            </form>
+                            {% endif %}
+                            <a href="{% url 'custom_admin:message_delete' message.pk %}" class="btn btn-gold btn-sm" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">
+                        <i class="far fa-envelope-open fa-3x mb-3 text-muted"></i>
+                        <p class="mb-0">Messages inbox is empty.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('menu-messages').classList.add('active');
+</script>
+{% endblock %}
